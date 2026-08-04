@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: #0B0B0B;
+    color: #e5e2e1;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: 'Sora', sans-serif;
+  }
+
+  code, pre, .font-mono-tech {
+    font-family: 'Space Mono', monospace;
+  }
+}
+
+.architect-grid {
+  background-image: radial-gradient(circle, #2E2E2E 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #0e0e0e;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #2E2E2E;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #e3c374;
+}
+
