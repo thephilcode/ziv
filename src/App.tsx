@@ -63,61 +63,12 @@ const INITIAL_PIPELINE_STEPS: PipelineStep[] = [
   },
 ];
 
-const INITIAL_FILES: DocumentFile[] = [
-  {
-    id: 'file-1',
-    name: 'Q3_Financial_Review_Detailed.pdf',
-    originalSize: 124500000, // 124.5 MB
-    compressedSize: 18200000, // 18.2 MB (-85.3%)
-    format: 'PDF',
-    pageCount: 124,
-    imageCount: 86,
-    scannedPages: 38,
-    status: 'completed',
-    progress: 100,
-    currentStepIndex: 5,
-    pipelineSteps: INITIAL_PIPELINE_STEPS.map((s) => ({ ...s, status: 'done' })),
-    logs: [
-      '[SYS] Initializing Ghostscript Engine...',
-      '[SYS] Local instance 01 active on localhost:4902',
-      'ghostscript -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/printer -dNOPAUSE -dQUIET -dBATCH -sOutputFile=compressed.pdf original.pdf',
-      '[PROC] Processing object stream 142/590...',
-      '[PROC] Downsampling images to 150 DPI (Bicubic)',
-      '[OK] Step 01: Input Parser Complete',
-      '[PROC] Executing QPDF --linearize...',
-      '[WARN] Non-embedded font "Helvetica-Bold" detected. Substitution active.',
-      '[OK] Task finished in 4.2s',
-    ],
-  },
-  {
-    id: 'file-2',
-    name: 'Project_Nebula_User_Manual.epub',
-    originalSize: 22800000, // 22.8 MB
-    compressedSize: 6100000, // 6.1 MB (-73%)
-    format: 'EPUB',
-    pageCount: 310,
-    imageCount: 112,
-    scannedPages: 0,
-    status: 'completed',
-    progress: 100,
-    currentStepIndex: 5,
-    pipelineSteps: INITIAL_PIPELINE_STEPS.map((s) => ({ ...s, status: 'done' })),
-    logs: [
-      '[PANDOC] Parsing EPUB XHTML content & metadata...',
-      '[EXTRACT] Unpacked 112 embedded PNG/JPEG diagram assets.',
-      '[PNG] Optimizing 64 diagram PNGs with palette quantification...',
-      '[GS] Generating clean vector PDF layout with 150 DPI responsive images...',
-      '[QPDF] Squeezed structural PDF streams and linearized web views.',
-      '[OK] Task finished in 3.1s',
-    ],
-  },
-];
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'workspace' | 'pipeline' | 'vault' | 'settings'>('workspace');
   const [activeNav, setActiveNav] = useState<'analyze' | 'extract' | 'process' | 'clean' | 'export'>('extract');
 
-  const [files, setFiles] = useState<DocumentFile[]>(INITIAL_FILES);
+  const [files, setFiles] = useState<DocumentFile[]>([]);
   const [settings, setSettings] = useState<PipelineSettings>({
     preset: 'lossless',
     targetDpi: 150,
@@ -395,7 +346,7 @@ export default function App() {
         <div className="mb-8 flex flex-col items-center gap-1.5 cursor-pointer">
           <CubeLogo className="w-9 h-9" />
           <span className="font-mono text-[10px] font-bold text-[#e3c374] tracking-tight">
-            PDF.Core
+            Ziv
           </span>
         </div>
 

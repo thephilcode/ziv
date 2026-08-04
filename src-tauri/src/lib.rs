@@ -40,7 +40,7 @@ fn output_path_for(input: &str, suffix: &str) -> PathBuf {
 }
 
 #[tauri::command]
-pub async fn open_file_dialog(
+pub(crate) async fn open_file_dialog(
     app: AppHandle,
     file_type: String,
 ) -> Result<Vec<String>, String> {
@@ -50,14 +50,11 @@ pub async fn open_file_dialog(
         _ => ("All files", &["pdf", "epub", "mobi", "docx"]),
     };
 
-    let dialog = app
+    let paths = app
         .dialog()
         .file()
         .add_filter(label, extensions)
-        .pick_files();
-
-    let paths = dialog
-        .await
+        .blocking_pick_files()
         .map(|files| {
             files
                 .into_iter()
@@ -71,7 +68,7 @@ pub async fn open_file_dialog(
 }
 
 #[tauri::command]
-pub async fn convert_to_pdf(
+pub(crate) async fn convert_to_pdf(
     app: AppHandle,
     input_path: String,
 ) -> Result<ConversionResult, String> {
@@ -104,13 +101,13 @@ pub async fn convert_to_pdf(
 
     Ok(ConversionResult {
         output_path: output_str,
-        page_count: 0, // populated lazily when PDF is re-queued
+        page_count: 0,
         file_size: metadata.len(),
     })
 }
 
 #[tauri::command]
-pub async fn compress_pdf(
+pub(crate) async fn compress_pdf(
     app: AppHandle,
     input_path: String,
     settings: CompressionSettings,
@@ -156,7 +153,7 @@ pub async fn compress_pdf(
         ));
     }
 
-    let mut gs_arg_refs: Vec<&str> = gs_arg_strings.iter().map(String::as_str).collect();
+    let gs_arg_refs: Vec<&str> = gs_arg_strings.iter().map(String::as_str).collect();
 
     let gs_result = app
         .shell()
@@ -184,7 +181,7 @@ pub async fn compress_pdf(
     qpdf_arg_strings.push(gs_output_str.clone());
     qpdf_arg_strings.push(final_str.clone());
 
-    let mut qpdf_arg_refs: Vec<&str> = qpdf_arg_strings.iter().map(String::as_str).collect();
+    let qpdf_arg_refs: Vec<&str> = qpdf_arg_strings.iter().map(String::as_str).collect();
 
     let qpdf_result = app
         .shell()
