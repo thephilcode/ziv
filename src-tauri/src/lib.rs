@@ -40,7 +40,7 @@ fn output_path_for(input: &str, suffix: &str) -> PathBuf {
 }
 
 #[tauri::command]
-pub(crate) async fn open_file_dialog(
+pub async fn open_file_dialog(
     app: AppHandle,
     file_type: String,
 ) -> Result<Vec<String>, String> {
@@ -68,7 +68,7 @@ pub(crate) async fn open_file_dialog(
 }
 
 #[tauri::command]
-pub(crate) async fn convert_to_pdf(
+pub async fn convert_to_pdf(
     app: AppHandle,
     input_path: String,
 ) -> Result<ConversionResult, String> {
@@ -107,7 +107,7 @@ pub(crate) async fn convert_to_pdf(
 }
 
 #[tauri::command]
-pub(crate) async fn compress_pdf(
+pub async fn compress_pdf(
     app: AppHandle,
     input_path: String,
     settings: CompressionSettings,
